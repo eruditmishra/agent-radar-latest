@@ -6,6 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: production
+    restart: unless-stopped
     ports:
       - "3000:3000"
     environment:
@@ -28,6 +29,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: agentradar
+    restart: unless-stopped
     ports:
       - "5432:5432"
     volumes:
